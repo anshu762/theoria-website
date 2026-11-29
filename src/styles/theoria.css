@@ -11239,3 +11239,308 @@ html body .pj-title h1{
   .social-btn:hover,
   .social-btn:focus-visible { transform: none; }
 }
+
+/* ===== Hero: "View guide" button ===== */
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero .actions .hero-guide {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: var(--purple);
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+  box-shadow: none;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.hero .actions .hero-guide .guide-ico {
+  flex: 0 0 auto;
+  transition: transform 0.3s ease;
+}
+
+.hero .actions .hero-guide:hover,
+.hero .actions .hero-guide:focus-visible {
+  background: var(--navy);
+  color: var(--ivory);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -12px rgba(19, 59, 58, 0.45);
+}
+
+.hero .actions .hero-guide:hover .guide-ico,
+.hero .actions .hero-guide:focus-visible .guide-ico {
+  transform: translateY(-1px) rotate(-6deg);
+}
+
+.hero .actions .hero-guide:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.hero .actions .hero-guide:focus-visible {
+  outline: 2px solid var(--navy-3);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .actions .hero-guide,
+  .hero .actions .hero-guide .guide-ico { transition: none; }
+  .hero .actions .hero-guide:hover,
+  .hero .actions .hero-guide:focus-visible { transform: none; }
+}
+
+/* ===== Hero buttons: responsive row / column layout ===== */
+
+/* All screens: keep both buttons the same height, no stray margins */
+.hero .actions .btn.hero-btn {
+  margin: 0;
+  white-space: nowrap;
+  align-items: center;
+}
+
+/* Laptop + desktop (1024px and up): one row, buttons scale to the screen */
+@media (min-width: 1024px) {
+  .hero .actions {
+    flex-direction: row;
+    flex-wrap: wrap;            /* safety: wraps only if the screen is truly too narrow */
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero .actions .btn.hero-btn {
+    flex: 0 0 auto;
+    font-size: clamp(13px, 0.98vw, 18px);
+    padding-inline: clamp(14px, 1.2vw, 22px);
+    letter-spacing: 0;
+  }
+
+  .hero .actions .hero-guide .guide-ico {
+    width: 1.15em;
+    height: 1.15em;
+  }
+}
+
+/* Tablet (641px to 1023px): row when it fits, wraps neatly when it doesn't */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .hero .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+/* Mobile (640px and below): stacked column, equal-width buttons */
+@media (max-width: 640px) {
+  .hero .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .hero .actions .btn.hero-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;        /* long label can wrap instead of overflowing */
+  }
+}
+
+
+/* ===== Guidebook popup (opens on scroll, top right) ===== */
+.guide-layer { --guide-top: 16px; }
+
+.guide-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(15, 47, 46, 0.35);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: guide-fade 0.25s ease both;
+}
+
+.guide-panel {
+  position: fixed;
+  top: var(--guide-top);
+  right: 16px;
+  z-index: 10001;
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--guide-top) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 28px 24px 20px;
+  background: var(--tint, #e8e5d2);
+  color: var(--ink, #133b3a);
+  border: 1px solid var(--line, #dad6c0);
+  border-radius: 16px;
+  box-shadow: 0 28px 70px -20px rgba(19, 59, 58, 0.45);
+  font-family: inherit;
+  text-align: left;
+  transform-origin: top right;
+  animation: guide-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  outline: none;
+}
+
+.guide-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted, #4d6967);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.guide-close:hover,
+.guide-close:focus-visible {
+  background: rgba(19, 59, 58, 0.1);
+  color: var(--navy, #123b37);
+}
+
+.guide-title {
+  margin: 0 28px 14px 0;
+  font-size: 23px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ink, #133b3a);
+}
+
+.guide-lead {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted, #4d6967);
+}
+
+.guide-form { display: grid; gap: 8px; }
+.guide-label { font-size: 13px; font-weight: 600; color: var(--ink, #133b3a); }
+
+.guide-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  font: inherit;
+  font-size: 16px;               /* stops iOS zoom on focus */
+  color: var(--ink, #133b3a);
+  background: #fff;
+  border: 1.5px solid var(--line-2, #c9c5aa);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.guide-input::placeholder { color: #8fa3a1; }
+.guide-input:focus {
+  outline: none;
+  border-color: var(--navy-3, #24605c);
+  box-shadow: 0 0 0 3px rgba(36, 96, 92, 0.18);
+}
+.guide-input.is-error { border-color: #b3261e; }
+.guide-input.is-error:focus { box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.15); }
+
+.guide-error { margin: 0; font-size: 13px; color: #b3261e; }
+
+.guide-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 15px 18px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: #fff;
+  background: var(--grad, #018a86);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.guide-submit:hover,
+.guide-submit:focus-visible {
+  background: var(--navy, #123b37);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -12px rgba(19, 59, 58, 0.5);
+}
+.guide-submit:active { transform: translateY(0) scale(0.99); }
+.guide-submit:focus-visible,
+.guide-close:focus-visible {
+  outline: 2px solid var(--navy-3, #24605c);
+  outline-offset: 2px;
+}
+
+.guide-edition {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted, #4d6967);
+}
+
+.guide-done {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--card, #fbfaf4);
+  border: 1px solid var(--line, #dad6c0);
+}
+.guide-done-ico {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--grad, #018a86);
+  color: #fff;
+}
+.guide-done p { margin: 4px 0 0; font-size: 13.5px; }
+.guide-done a { color: var(--blue-d, #2f6b66); font-weight: 700; }
+
+@keyframes guide-pop {
+  from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes guide-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* laptop and desktop: sit just under the header, on the right */
+@media (min-width: 1024px) {
+  .guide-layer { --guide-top: 100px; }
+  .guide-panel { right: 24px; }
+}
+
+/* small phones: near full width, still anchored top right */
+@media (max-width: 480px) {
+  .guide-layer { --guide-top: 12px; }
+  .guide-panel {
+    right: 12px;
+    width: calc(100vw - 24px);
+    padding: 24px 18px 18px;
+    border-radius: 14px;
+  }
+  .guide-title { font-size: 20px; }
+  .guide-lead { font-size: 14.5px; }
+  .guide-submit { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-panel, .guide-backdrop { animation: none; }
+  .guide-submit, .guide-input, .guide-close { transition: none; }
+}
