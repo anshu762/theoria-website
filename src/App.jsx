@@ -20,6 +20,7 @@ import SuccessStoriesPage from './pages/SuccessStoriesPage.jsx'
 import ResearchFit from './pages/ResearchFit.jsx'
 import Contact from './pages/Contact.jsx'
 import ThankYou from './pages/ThankYou.jsx'
+import GuideButton from './components/GuideButton.jsx'
 
 export default function App() {
   return (
@@ -65,6 +66,7 @@ export default function App() {
 
       <Footer />
        <BottomBanner />
+       <GuideButton/>
     </>
   )
 }

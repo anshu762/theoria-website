@@ -9,7 +9,7 @@ import SuccessStories from '../components/SuccessStories'
 import UniqueThings from '../components/UniqueThings'
 import ResearchImportance from '../components/ResearchImportance'
 import HeroFit from '../components/HeroFit'
-import GuideButton from '../components/GuideButton'
+// import GuideButton from '../components/GuideButton'
 
 
 const d = (ms) => ({ '--d': ms + 'ms' })
@@ -43,7 +43,7 @@ const VIEWS = [
 export default function Home() {
   return (
     <div className="page home-page">
-      <GuideButton />
+      {/* <GuideButton /> */}
       <HeroFit />
       <div className="hero">
         <div className="shell hero-inner">
@@ -65,8 +65,8 @@ export default function Home() {
       <MentorLogos />
       <StatsSection />
       <SuccessStories/>
-      <UniqueThings/>
       <div id="guide-trigger" aria-hidden="true" />
+      <UniqueThings/>
       <ResearchImportance/>
 
       {/* ---------- Our philosophy (green, book icon on the right) ---------- */}
