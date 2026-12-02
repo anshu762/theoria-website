@@ -78,7 +78,7 @@ export default function Podcast() {
             </div>
 
             <div className="pod-info rv" style={d(160)}>
-              <h2 className="pod-title">{EPISODE_TITLE}</h2>
+              {/* <h2 className="pod-title">{EPISODE_TITLE}</h2> */}
               <p className="pod-text">{EPISODE_TEXT}</p>
 
               <div className="pod-actions">
