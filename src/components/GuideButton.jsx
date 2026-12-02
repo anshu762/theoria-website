@@ -15,19 +15,11 @@ const TRIGGER_AT = 0.65
 // After the popup was closed once, it opens ONE more time this many ms after the fixed button shows
 const REOPEN_AFTER_MS = 30000
 
-// Saved in the visitor's browser
+// Nothing is saved in the browser. The three states below (dismissed, downloaded, reminded)
+// live in memory only, so a refresh or a new visit starts the whole popup flow again.
 //  dismissed  = they closed the popup once  -> no more auto-open, the fixed button shows
-//  downloaded = they submitted their email  -> the fixed button is hidden for good
-const KEY_DISMISSED = 'theoria_guide_dismissed'
-const KEY_DOWNLOADED = 'theoria_guide_downloaded'
-const KEY_REMINDED = 'theoria_guide_reminded'   // the one-time 30-second reminder was already used
-
-const readFlag = (key) => {
-  try { return window.localStorage.getItem(key) === '1' } catch { return false }
-}
-const writeFlag = (key) => {
-  try { window.localStorage.setItem(key, '1') } catch { /* storage blocked: still works until reload */ }
-}
+//  downloaded = they submitted their email  -> the fixed button is hidden until the next refresh
+//  reminded   = the one-time 30-second reminder was already used
 
 const Check = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
@@ -37,9 +29,9 @@ const Check = () => (
 
 export default function GuideButton() {
   const [open, setOpen] = useState(false)
-  const [dismissed, setDismissed] = useState(() => readFlag(KEY_DISMISSED))
-  const [downloaded, setDownloaded] = useState(() => readFlag(KEY_DOWNLOADED))
- const [reminded, setReminded] = useState(() => readFlag(KEY_REMINDED))
+  const [dismissed, setDismissed] = useState(false)
+  const [downloaded, setDownloaded] = useState(false)
+  const [reminded, setReminded] = useState(false)
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
@@ -57,7 +49,7 @@ export default function GuideButton() {
   const errId = `${uid}-err`
 
   // Open automatically (only on Home) when the visitor scrolls down to the Unique section.
-  // Never runs again once the popup was closed once, or the guide was downloaded.
+  // Does not run again in the same visit once the popup was closed once, or the guide was downloaded.
   useEffect(() => {
     if (dismissed || downloaded) return
     let ticking = false
@@ -88,24 +80,12 @@ export default function GuideButton() {
     return stop
   }, [dismissed, downloaded])
 
-  // Keep other open tabs in sync (closing or downloading in one tab updates the rest)
-  useEffect(() => {
-    const onStorage = (e) => {
-      if (e.key === KEY_DISMISSED && e.newValue === '1') setDismissed(true)
-      if (e.key === KEY_DOWNLOADED && e.newValue === '1') setDownloaded(true)
-      if (e.key === KEY_REMINDED && e.newValue === '1') setReminded(true)
-    }
-    window.addEventListener('storage', onStorage)
-    return () => window.removeEventListener('storage', onStorage)
-  }, [])
-
-   // After the popup was closed once, the fixed button shows. 30 seconds later the popup
+  // After the popup was closed once, the fixed button shows. 30 seconds later the popup
   // opens ONE more time (on whatever page the visitor is on). After that, only the
-  // fixed button remains. Never runs again once used, or once the guide is downloaded.
+  // fixed button remains. Does not run again in the same visit once used, or once the guide is downloaded.
   useEffect(() => {
     if (!dismissed || downloaded || reminded || open) return
     const t = setTimeout(() => {
-      writeFlag(KEY_REMINDED)
       setReminded(true)
       returnFocusRef.current = document.activeElement
       openedFromFab.current = false
@@ -116,22 +96,19 @@ export default function GuideButton() {
     return () => clearTimeout(t)
   }, [dismissed, downloaded, reminded, open])
 
-
-    // Reopen from the fixed button (the visitor already sees the popup again,
-    // so the one-time 30-second reminder is not needed anymore)
-    const openFromFab = () => {
-        openedFromFab.current = true
-        writeFlag(KEY_REMINDED)
-        setReminded(true)
-        setDone(false)
-        setError('')
-        setOpen(true)
-    }
+  // Reopen from the fixed button (the visitor already sees the popup again,
+  // so the one-time 30-second reminder is not needed anymore)
+  const openFromFab = () => {
+    openedFromFab.current = true
+    setReminded(true)
+    setDone(false)
+    setError('')
+    setOpen(true)
+  }
 
   const close = useCallback(() => {
     setOpen(false)
-    // first close = the fixed button takes over from now on
-    writeFlag(KEY_DISMISSED)
+    // first close = the fixed button takes over for the rest of this visit
     setDismissed(true)
 
     if (openedFromFab.current) {
@@ -222,8 +199,7 @@ export default function GuideButton() {
       }).catch(() => {})
     }
 
-    // Email given and guide opened: the fixed button is not needed anymore
-    writeFlag(KEY_DOWNLOADED)
+    // Email given and guide opened: the fixed button is hidden until the next refresh or visit
     setDownloaded(true)
     setDone(true)
   }
