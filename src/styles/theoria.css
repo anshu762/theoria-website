@@ -11545,7 +11545,7 @@ html body .pj-title h1{
 
 /* ===== Fixed "Free Research Guidebook" button (every page, after the popup is closed) ===== */
 .guide-fab {
-  --guide-fab-bottom: 6rem;      /* 18px raise this if it overlaps another fixed element at the bottom */
+  --guide-fab-bottom: 4rem;      /* 18px raise this if it overlaps another fixed element at the bottom */
   --guide-fab-right: 18px;
   position: fixed;
   right: var(--guide-fab-right);
