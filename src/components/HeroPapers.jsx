@@ -752,7 +752,7 @@ export default function HeroPapers() {
               </div>
 
               {/* student profile box: photo left, university + class right */}
-              <div className="rp-pill" title={p.student}>
+              <div className="rp-pill">
                 <span className="rp-av"><Photo src={p.photo} name={p.student} /></span>
                 <span className="rp-who">
                   <strong className="rp-school">{p.school}</strong>
