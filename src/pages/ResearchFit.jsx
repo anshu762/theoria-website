@@ -39,14 +39,14 @@ const TARGET_RANGE = [
   { v: 'Specific schools', l: 'Specific schools:', other: 'target_range_other' },
 ]
 const HELP_WITH = [
-  'Build serious academic depth',
-  'Develop a publishable research project',
-  'Work with a credible researcher/mentor',
+  'Build academic depth',
+  'Develop a high quality research paper/project',
+  'Work 1:1 with accomplished researchers',
   'Strengthen college applications',
-  'Clarify field or major direction',
+  'Clarity on field or major',
   'Create a stronger essay/application narrative',
-  'Prepare for competitions or applied projects',
-  'Improve research, writing, and analysis skills',
+  'Prepare for international competitions',
+  'Improve research, writing, and analytical skills',
 ]
 
 const QUESTIONS = [
@@ -317,8 +317,7 @@ export default function ResearchFit() {
             <div className="rf-panel">
               <h2>Purpose</h2>
               <p>
-                This application helps our team understand your field fit, research motivation, academic profile gaps, and
-                whether Theoria can support a meaningful research direction.
+                This application helps our team understand your field, interests, academic profile gaps, and how Theoria can support a meaningful research direction.
               </p>
             </div>
           </div>
@@ -374,11 +373,11 @@ export default function ResearchFit() {
 
           {/* ---------- Section 4 ---------- */}
           <div className="rf-sec rf-reveal" role="group" aria-label="Readiness and parent involvement">
-            <SectionHead title="Section 4 · Readiness & Parent Involvement" note="Tell us about your availability" />
+            <SectionHead title="Section 4 · Availability" />
             <div className="rf-sb">
               <div className="rf-bar" />
               <div className="rf-grid3">
-                <Group id="rf-g-start" label="How soon would you want to begin if selected?">
+                <Group id="rf-g-start" label="How soon can you begin if selected?">
                   <Chips name="start_time" options={START} stack required />
                 </Group>
                 <Group id="rf-g-parent" label="Can at least one parent/guardian attend the Research Call?">
@@ -393,7 +392,7 @@ export default function ResearchFit() {
 
           {/* ---------- Section 5 ---------- */}
           <div className="rf-sec rf-reveal" role="group" aria-label="Applicant statement">
-            <SectionHead title="Section 5 · Applicant Statement" />
+            <SectionHead title="Section 5 · Acknowledgement" />
             <div className="rf-sb">
               <div className="rf-bar" />
               <div className="rf-grid2">
@@ -409,7 +408,7 @@ export default function ResearchFit() {
               <strong>Research Application</strong>
             </div>
             <button className="rf-btn" type="submit" disabled={sending}>
-              {sending ? <><i className="rf-spin" aria-hidden="true" />Sending...</> : <>Send application <Arrow /></>}
+              {sending ? <><i className="rf-spin" aria-hidden="true" />Sending...</> : <>Submit application</>}
             </button>
             <div ref={statusRef} className={'rf-status' + (status.type ? ' is-' + status.type : '')} role="status" aria-live="polite">
               {status.type === 'ok' && <CheckIcon />}
@@ -418,8 +417,6 @@ export default function ResearchFit() {
             </div>
           </div>
         </form>
-
-        <p className="rf-cap rf-reveal">Theoria – UniVisory Research Academy | Research Application</p>
       </div>
     </div>
   )
