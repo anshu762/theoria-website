@@ -11,14 +11,14 @@ const TABS = [
 ]
 
 const STUDENT_FIELDS = [
-  { label: 'Students full name', name: 'student_full_name', type: 'text', auto: 'name' },
-  { label: 'Current grade / graduation year', name: 'grade_year', type: 'text' },
-  { label: 'Students email', name: 'student_email', type: 'email', auto: 'email' },
-  { label: 'Students phone', name: 'student_phone', type: 'tel', auto: 'tel' },
-  { label: 'Parent/guardian full name', name: 'parent_full_name', type: 'text' },
-  { label: 'Parent/guardian email', name: 'parent_email', type: 'email' },
-  { label: 'Parent/guardian phone', name: 'parent_phone', type: 'tel' },
-  { label: 'City / State / Country', name: 'location', type: 'text' },
+  { label: "Student's full name", name: 'student_full_name', type: 'text', auto: 'name' },
+  { label: 'Current grade/graduation year', name: 'grade_year', type: 'text' },
+  { label: "Student's email", name: 'student_email', type: 'email', auto: 'email' },
+  { label: "Student's contact number", name: 'student_phone', type: 'tel', auto: 'tel' },
+  { label: "Parent's full name", name: 'parent_full_name', type: 'text' },
+  { label: "Parent's email", name: 'parent_email', type: 'email' },
+  { label: "Parent's contact number", name: 'parent_phone', type: 'tel' },
+  { label: 'Mailing address', name: 'location', type: 'text' },
 ]
 
 /* v = value that is sent, l = label that is shown, other = name of the "please specify" box */
@@ -231,10 +231,10 @@ export default function ResearchFit() {
     setActive(id)
   }
 
-  /* "Select up to 3" */
+  /* "Select up to 8" */
   const onHelp = (e) => {
     const n = formRef.current.querySelectorAll('input[name="help_with"]:checked').length
-    if (n > 3) {
+    if (n > 8) {
       e.target.checked = false
       return
     }
@@ -309,7 +309,7 @@ export default function ResearchFit() {
           <svg className="rf-mark" viewBox="0 0 120 100" aria-hidden="true"><use href="#ic" /></svg>
           <div className="rf-hero-in">
             <div>
-              <h1>Research Fit Application</h1>
+              <h1>Research Application</h1>
               <p className="rf-sub">
                 For students seeking serious mentor-guided research, intellectual depth, and a stronger academic profile.
               </p>
@@ -325,26 +325,13 @@ export default function ResearchFit() {
         </div>
 
         {/* ---------- tabs ---------- */}
-        <nav className="rf-tabs rf-reveal" aria-label="Application sections">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className={'rf-tab' + (active === t.id ? ' is-on' : '')}
-              aria-current={active === t.id ? 'true' : undefined}
-              onClick={() => goTo(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </nav>
 
         <form ref={formRef} onSubmit={onSubmit} noValidate={false}>
           {/* ---------- Section 1 ---------- */}
           <div id="rf-student" className="rf-sec rf-reveal" role="group" aria-label="Student and family details">
             <SectionHead
               title="Section 1 · Student & Family Details"
-              note="Please complete these basics so our team can review fit and coordinate the Research Fit Call."
+              // note="Please complete these basics so our team can review fit and coordinate the Research Fit Call."
             />
             <div className="rf-sb">
               <div className="rf-bar" />
@@ -371,12 +358,12 @@ export default function ResearchFit() {
                 <div ref={helpRef} className={'rf-helpwrap' + (helpErr ? ' has-err' : '')}>
                   <Group
                     id="rf-g-help"
-                    label="What are you hoping Theoria helps with? Select up to 3."
-                    aside={<span className={'rf-count' + (helpCount === 3 ? ' is-full' : '')}>{helpCount} / 3 selected</span>}
+                    label="What are you looking to get help with?"
+                    aside={<span className={'rf-count' + (helpCount === 8 ? ' is-full' : '')}>{helpCount} / selected</span>}
                   >
                     <Chips name="help_with" type="checkbox" options={HELP_WITH} soft onChange={onHelp} />
                     {helpErr && (
-                      <p className="rf-err" role="alert">Please select at least one option (up to 3).</p>
+                      <p className="rf-err" role="alert">Please select at least one option.</p>
                     )}
                   </Group>
                 </div>
@@ -384,51 +371,17 @@ export default function ResearchFit() {
             </div>
           </div>
 
-          {/* ---------- Section 3 ---------- */}
-          <div id="rf-questions" className="rf-sec rf-reveal" role="group" aria-label="Written application questions">
-            <SectionHead title="Section 3 · Written Application Questions" note="These questions matter most" />
-            <div className="rf-sb">
-              <div className="rf-bar" />
-              <div className="rf-grid3">
-                {QUESTIONS.map((q) => {
-                  const n = counts[q.name]
-                  const ok = n >= q.range[0] && n <= q.range[1]
-                  return (
-                    <div className="rf-qc" key={q.name}>
-                      <div>
-                        <h3>{q.title}</h3>
-                        <p>{q.text}</p>
-                      </div>
-                      <div>
-                        <div className="rf-qmeta">
-                          <span>{q.help}</span>
-                          <span className={'rf-wc' + (ok ? ' is-ok' : '')} aria-live="off">{n} {n === 1 ? 'word' : 'words'}</span>
-                        </div>
-                        <textarea
-                          name={q.name}
-                          required
-                          placeholder="Type your answer here..."
-                          aria-label={q.title}
-                          onInput={onWords}
-                        />
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
 
           {/* ---------- Section 4 ---------- */}
           <div className="rf-sec rf-reveal" role="group" aria-label="Readiness and parent involvement">
-            <SectionHead title="Section 4 · Readiness & Parent Involvement" note="Tell us about timing and availability" />
+            <SectionHead title="Section 4 · Readiness & Parent Involvement" note="Tell us about your availability" />
             <div className="rf-sb">
               <div className="rf-bar" />
               <div className="rf-grid3">
                 <Group id="rf-g-start" label="How soon would you want to begin if selected?">
                   <Chips name="start_time" options={START} stack required />
                 </Group>
-                <Group id="rf-g-parent" label="Can at least one parent/guardian attend the Research Fit Call?">
+                <Group id="rf-g-parent" label="Can at least one parent/guardian attend the Research Call?">
                   <Chips name="parent_call" options={PARENT_CALL} stack required />
                 </Group>
                 <Group id="rf-g-call" label="Preferred call availability">
@@ -440,17 +393,11 @@ export default function ResearchFit() {
 
           {/* ---------- Section 5 ---------- */}
           <div className="rf-sec rf-reveal" role="group" aria-label="Applicant statement">
-            <SectionHead title="Section 5 · Applicant Statement" note="Agreement and signature" />
+            <SectionHead title="Section 5 · Applicant Statement" />
             <div className="rf-sb">
               <div className="rf-bar" />
-              <p className="rf-statement">
-                I understand that Theoria is application-based and that mentor availability depends on field fit, timeline,
-                and academic readiness. I also understand that if I am selected for a Research Fit Call, at least one
-                parent/guardian should attend so the team can properly walk through fit, expectations, timeline, and next
-                steps.
-              </p>
               <div className="rf-grid2">
-                <Field label="Student signature" name="signature" />
+                <Field label="Student's signature" name="signature" />
                 <Field label="Date" name="date" placeholder="YYYY-MM-DD" />
               </div>
             </div>
@@ -459,8 +406,7 @@ export default function ResearchFit() {
           {/* ---------- Submit ---------- */}
           <div id="rf-submit" className="rf-submit rf-reveal">
             <div className="rf-submit-t">
-              <strong>Research Fit</strong>
-              <span>Secure your review with one click.</span>
+              <strong>Research Application</strong>
             </div>
             <button className="rf-btn" type="submit" disabled={sending}>
               {sending ? <><i className="rf-spin" aria-hidden="true" />Sending...</> : <>Send application <Arrow /></>}
@@ -473,7 +419,7 @@ export default function ResearchFit() {
           </div>
         </form>
 
-        <p className="rf-cap rf-reveal">Theoria – UniVisory Research Academy | Research Fit Application</p>
+        <p className="rf-cap rf-reveal">Theoria – UniVisory Research Academy | Research Application</p>
       </div>
     </div>
   )

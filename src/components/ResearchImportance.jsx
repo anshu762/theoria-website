@@ -6,7 +6,7 @@ const SAYS = [
   {
     uni: 'MIT',
     title: 'Research Supplement',
-    text: 'MIT permits an optional supplement for significant research outside regular classes, including an abstract or poster, publication citation and research-mentor recommendation.',
+    text: 'MIT permits an supplement for significant research outside regular classes, including an abstract or poster, publication citation and research-mentor recommendation.',
     source: 'MIT Admissions',
     linkLabel: 'Official MIT admissions page',
     href: 'https://mitadmissions.org/apply/firstyear/portfolios-additional-material/?utm_source=chatgpt.com',
@@ -14,7 +14,7 @@ const SAYS = [
   {
     uni: 'Yale',
     title: 'STEM Research Supplement',
-    text: 'Yale accepts optional science and engineering research materials, including research papers, abstracts or posters, and permits a mentor recommendation.',
+    text: 'Yale accepts science and engineering research materials, including research papers, abstracts or posters, and permits a mentor recommendation.',
     source: 'Undergraduate Admissions',
     linkLabel: 'Official Yale admissions page',
     href: 'https://admissions.yale.edu/supplementary?utm_source=chatgpt.com',
@@ -22,7 +22,7 @@ const SAYS = [
   {
     uni: 'Harvard',
     title: 'Scholarly Articles & Academic Work',
-    text: 'Harvard allows optional submission of primary-authored scholarly articles and research, with clear disclosure of collaborators and individual contribution.',
+    text: 'Harvard allows submission of primary-authored scholarly articles and research, with clear disclosure of collaborators and individual contribution.',
     source: 'Harvard Admissions',
     linkLabel: 'Official Harvard admissions page',
     href: 'https://college.harvard.edu/admissions/apply/application-requirements?utm_source=chatgpt.com',
@@ -30,7 +30,7 @@ const SAYS = [
   {
     uni: 'Columbia',
     title: 'Academic Research Abstract',
-    text: "Columbia's published admissions guidance has allowed optional research abstracts, including work in humanities and social sciences.",
+    text: "Columbia's published admissions guidance has allowed research abstracts, including work in humanities and social sciences.",
     source: 'Columbia Undergraduate Admissions',
     linkLabel: 'Columbia admissions page',
     href: 'https://undergrad.admissions.columbia.edu/?utm_source=chatgpt.com',
