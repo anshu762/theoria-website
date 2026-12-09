@@ -18,7 +18,7 @@ const STUDENT_FIELDS = [
   { label: "Parent's full name", name: 'parent_full_name', type: 'text' },
   { label: "Parent's email", name: 'parent_email', type: 'email' },
   { label: "Parent's contact number", name: 'parent_phone', type: 'tel' },
-  { label: 'Mailing address', name: 'location', type: 'text' },
+  { label: 'City', name: 'location', type: 'text' },
 ]
 
 /* v = value that is sent, l = label that is shown, other = name of the "please specify" box */
