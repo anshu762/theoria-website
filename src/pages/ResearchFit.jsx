@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
-const ENDPOINT ='https://script.google.com/macros/s/AKfycby1j7MWKkpMUEQTj8cateCQJO7YDBnyLdQvY_sQnHf1h1gmQccbSAThrks308k9mBhA/exec'
+const ENDPOINT ='https://script.google.com/macros/s/AKfycbx7Ht7FVrXLX0HzgCh68VDdsg4rmMF7xrClo7Mn1wtRxz9o0PLs-VB4qT0beXYrnrXk/exec'
 
 const TABS = [
   { id: 'rf-student', label: 'Student Details' },
