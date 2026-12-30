@@ -99,7 +99,6 @@ export default function Footer() {
         </div>
 
         <hr />
-        <p className="copy">© 2026 Theoria. Concept website for design and content approval. Research claims and program terms require verification before launch.</p>
       </div>
     </footer>
   )
