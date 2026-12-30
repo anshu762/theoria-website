@@ -99,6 +99,9 @@ export default function Footer() {
         </div>
 
         <hr />
+        <p className="copy">
+          © 2026 Theoria Research. All rights reserved.
+        </p>
       </div>
     </footer>
   )
